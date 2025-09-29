@@ -22,7 +22,8 @@ public class Item {
         if (user == null) return;
         if (heal > 0) {
             int newHp = Math.min(user.getMaxHp(), user.getHp() + heal);
-            user.hp = newHp;
+            int delta = newHp - user.getHp();
+            if (delta > 0) user.receiveDamage(-delta);
         }
         if (atkBoost != 0) user.addAttack(atkBoost);
         if (targets != null && !targets.isEmpty() && atkBoost < 0) {
